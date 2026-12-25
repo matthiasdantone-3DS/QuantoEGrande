@@ -155,7 +155,7 @@
     pCol.className = 'col person-col';
     var pSh = SHAPES.person;
     var ph = PERSON.altezza * scale;
-    var pw = Math.max(6, ph * pSh.aspect);文章? 
+    var pw = Math.max(6, ph * pSh.aspect);
     var pArt = document.createElement('div');
     pArt.className = 'item person';
     pArt.style.width = pw.toFixed(2) + 'px';

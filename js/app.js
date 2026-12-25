@@ -9,6 +9,9 @@
   var MAX = 8;
   var LABEL_H = 72;
   var TOP_PAD = 18;
+  var MIN_LEN = 10;     // px minimi sull'asse della misura (altezza o lunghezza)
+  var MIN_THICK = 8;    // px minimi sull'altro asse
+  var PERSON_MIN = 24;  // px minimi per la persona di riferimento
   var DEFAULT_SEL = ['burj', 'eiffel', 'titanic', 'liberta'];
 
   var byId = {};
@@ -50,8 +53,25 @@
 
   function svgFor(shapeKey, color) {
     var sh = SHAPES[shapeKey] || SHAPES.person;
-    return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="color:' +
+    return '<svg data-fit="1" viewBox="0 0 100 100" preserveAspectRatio="none" fill="currentColor" aria-hidden="true" style="color:' +
       color + ';width:100%;height:100%">' + sh.body + '</svg>';
+  }
+
+  // Adatta il viewBox al disegno, così la sagoma riempie tutto il riquadro
+  // e la larghezza a schermo rispetta l'aspect reale della cosa.
+  function fitSvgs(root) {
+    var nodes = root && root.querySelectorAll ? root.querySelectorAll('svg[data-fit]') : [];
+    Array.prototype.forEach.call(nodes, function (svg) {
+      if (svg.getAttribute('data-fitted')) return;
+      try {
+        if (typeof svg.getBBox !== 'function') return;
+        var b = svg.getBBox();
+        if (b && b.width > 0 && b.height > 0) {
+          svg.setAttribute('viewBox', b.x + ' ' + b.y + ' ' + b.width + ' ' + b.height);
+          svg.setAttribute('data-fitted', '1');
+        }
+      } catch (e) { /* in ambienti senza layout si tiene il riquadro 0..100 */ }
+    });
   }
 
   function colorOf(item) {
@@ -123,11 +143,11 @@
       var sh = SHAPES[it.shape] || SHAPES.person;
       var w, h;
       if (it.orient === 'v') {
-        h = it.m * scale;
-        w = Math.max(6, h * sh.aspect);
+        h = Math.max(it.m * scale, MIN_LEN);
+        w = Math.max(h * sh.aspect, MIN_THICK);
       } else {
-        w = it.m * scale;
-        h = Math.max(6, w / sh.aspect);
+        w = Math.max(it.m * scale, MIN_LEN);
+        h = Math.max(w / sh.aspect, MIN_THICK);
       }
 
       var btn = document.createElement('button');
@@ -154,12 +174,12 @@
     var pCol = document.createElement('div');
     pCol.className = 'col person-col';
     var pSh = SHAPES.person;
-    var ph = PERSON.altezza * scale;
-    var pw = Math.max(6, ph * pSh.aspect);
+    var ph = Math.max(PERSON.altezza * scale, PERSON_MIN);
+    var pw = Math.max(ph * pSh.aspect, MIN_THICK);
     var pArt = document.createElement('div');
     pArt.className = 'item person';
     pArt.style.width = pw.toFixed(2) + 'px';
-    pArt.style.height = Math.max(4, ph).toFixed(2) + 'px';
+    pArt.style.height = ph.toFixed(2) + 'px';
     pArt.style.lineHeight = '0';
     pArt.innerHTML = svgFor('person', '#ffd166');
     var pLab = document.createElement('div');
@@ -168,6 +188,8 @@
     pCol.appendChild(pArt);
     pCol.appendChild(pLab);
     stageInner.appendChild(pCol);
+
+    fitSvgs(stageInner);
   }
 
   /* ---------- Selected list ---------- */
@@ -258,7 +280,7 @@
       b.dataset.id = it.id;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       var sh = SHAPES[it.shape] || SHAPES.person;
-      var ratio = Math.max(0.16, Math.min(6, sh.aspect));
+      var ratio = Math.max(0.3, Math.min(5, sh.aspect));
       var thumb = '<div class="pick-thumb"><div style="height:46px;width:' + (46 * ratio).toFixed(1) +
         'px;max-width:100%;color:' + colorOf(it) + ';line-height:0">' + svgFor(it.shape, colorOf(it)) + '</div></div>';
       b.innerHTML = thumb +
@@ -268,6 +290,8 @@
       b.addEventListener('click', function () { toggle(it.id); });
       picker.appendChild(b);
     });
+
+    fitSvgs(picker);
   }
 
   function syncPickerState() {
@@ -342,7 +366,7 @@
     var personH = artH * PERSON.altezza / it.m;
     var times = it.m / PERSON.altezza;
     var inSel = state.selected.indexOf(id) !== -1;
-    var personBlock = personH >= 8
+    var personBlock = personH >= 10
       ? '<div class="hero-person" style="height:' + personH.toFixed(1) + 'px" title="Persona di riferimento, 1,75 m">' +
         svgFor('person', '#ffd166') + '</div>'
       : '';
@@ -367,6 +391,7 @@
         '<button type="button" class="btn ghost" data-act="close">Chiudi</button>' +
       '</div>';
 
+    fitSvgs(modalBox);
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     modalBox.querySelector('[data-act="close"]').focus();

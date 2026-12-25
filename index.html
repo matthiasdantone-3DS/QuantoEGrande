@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quanto è Grande? Confronta le dimensioni reali di grattacieli, montagne, navi, aerei, razzi, animali e personaggi alla stessa scala.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Quanto è Grande? — Confronta le dimensioni reali</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Cpath d='M32 6l4 14 2 30h-12l2-30z' fill='%237aa2ff'/%3E%3Crect x='24' y='52' width='16' height='6' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="40" height="40"><rect width="64" height="64" rx="14" fill="#151c33"/><path d="M32 6l4 14 2 30h-12l2-30z" fill="#7aa2ff"/><rect x="24" y="52" width="16" height="6" fill="#ffd166"/></svg>
+      </span>
+      <div>
+        <h1>Quanto è Grande?</h1>
+        <p class="sub">Cose enormi alla stessa scala, con una persona di 1,75 m sempre accanto.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card stage-card" aria-label="Confronto alla stessa scala">
+      <div class="toolbar">
+        <span class="hint" id="scaleInfo">Scegli due o più cose</span>
+        <div class="toolbar-actions">
+          <button class="btn ghost" id="sortBtn" type="button">Ordina per altezza</button>
+          <button class="btn primary" id="shareBtn" type="button">Condividi confronto</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="ruler" id="ruler" aria-hidden="true"></div>
+        <div class="stage-inner" id="stageInner"></div>
+      </div>
+      <p class="stage-note" id="stageNote">Trascina di lato per vedere tutto il confronto.</p>
+    </section>
+
+    <section class="controls">
+      <div class="card panel">
+        <div class="panel-head">
+          <h2>Nel confronto <span class="count" id="selCount">0</span></h2>
+          <span class="hint">Sposta il cursore per cambiare l'ordine</span>
+        </div>
+        <div id="selectedList" class="selected-list"></div>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-head">
+          <h2>Aggiungi qualcosa</h2>
+          <span class="hint" id="totalCount"></span>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="Cerca per nome, categoria o curiosità…" aria-label="Cerca per nome" autocomplete="off">
+        </div>
+        <div class="cats" id="cats" role="tablist" aria-label="Categorie"></div>
+        <div class="picker" id="picker"></div>
+        <p class="empty" id="pickerEmpty" hidden>Nessun risultato. Prova con un altro nome.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Misure reali in metri, arrotondate. Le sagome sono disegnate in SVG e non sono in scala tra loro in larghezza: l'altezza o la lunghezza sì.</p>
+  </footer>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

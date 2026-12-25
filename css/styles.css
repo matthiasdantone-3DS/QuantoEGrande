@@ -145,7 +145,7 @@ main {
   min-width: 100%;
   width: max-content;
   height: 100%;
-  padding: 18px 22px 0;
+  padding: 18px 16px 0;
 }
 
 .ruler {
@@ -189,9 +189,9 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  min-width: 78px;
+  min-width: 72px;
   height: 100%;
-  padding: 0 10px;
+  padding: 0 8px;
   animation: rise 0.35s ease both;
 }
 
@@ -222,7 +222,7 @@ main {
   flex: none;
   height: var(--label-h);
   width: 100%;
-  min-width: 78px;
+  min-width: 72px;
   padding-top: 9px;
   text-align: center;
   display: flex;
@@ -309,20 +309,33 @@ h2 { margin: 0; font-size: 1.05rem; letter-spacing: -0.01em; }
   gap: 8px;
   padding: 8px 9px;
   border-radius: 12px;
-  background: var(--card-strong);
+  background: rgba(15, 23, 48, 0.78);
   border: 1px solid var(--line);
 }
 
 .sel-row .swatch { width: 10px; height: 28px; border-radius: 5px; }
 
 .sel-row .sel-name {
+  display: block;
+  width: 100%;
   min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
   font-size: 0.9rem;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
 }
+
+.sel-row .sel-name:hover { color: #ffffff; }
+.sel-row .sel-name:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; border-radius: 6px; }
 
 .sel-row .sel-name small { display: block; color: var(--muted); font-weight: 500; font-size: 0.78rem; }
 
@@ -593,12 +606,22 @@ h2 { margin: 0; font-size: 1.05rem; letter-spacing: -0.01em; }
   .stage { height: clamp(300px, 52vh, 520px); }
   .sel-row { grid-template-columns: 8px minmax(0, 1fr) 84px auto auto; }
   .sel-row input[type="range"] { width: 84px; }
+  .stage-inner { padding: 14px 10px 0; }
+  .col { min-width: 64px; padding: 0 5px; }
+  .label { min-width: 64px; padding-top: 7px; }
+  .label strong { font-size: 0.76rem; max-width: 100px; }
+  .label span { font-size: 0.72rem; }
 }
 
 @media (max-width: 430px) {
   .top { padding: 16px 12px 6px; }
-  main { padding: 6px 10px 24px; }
-  .stage-card { padding: 10px 10px 8px; }
+  main { padding: 6px 8px 24px; }
+  .stage-card { padding: 10px 8px 8px; }
+  .stage-inner { padding: 12px 6px 0; }
+  .col { min-width: 60px; padding: 0 4px; }
+  .label { min-width: 60px; padding-top: 6px; }
+  .label strong { font-size: 0.74rem; max-width: 92px; }
+  .label span { font-size: 0.7rem; }
   .toolbar-actions { width: 100%; }
   .toolbar-actions .btn { flex: 1; }
   .picker { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
